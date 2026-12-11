@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-033417-DEBB-GyCompleteHomogeneousTripleProductForLogConvexSequences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(x_k)_{k\\ge1}$ be any log-convex sequence of positive real numbers, and let $n,p,j$ be integers with $1\\le j\\le p\\le n$. For the prefix $X_m=(x_1,\\ldots,x_m)$, define the complete homogeneous symmetric polynomial by\n\n$$\nh_d(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le m} x_{i_1}\\cdots x_{i_d},\n\\qquad h_0(X_m)=1.\n$$\n\nGy conjectures that\n\n$$\n\\frac{h_{n-p}(X_{p+1})\\,h_{p-j}(X_{j+1})}\n     {h_{n-p}(X_p)\\,h_{p-j}(X_j)}\n\\;\\ge\\;\n\\frac{h_{n-j}(X_{j+1})}{h_{n-j}(X_j)}.\n$$",
+          "title": "Gy’s conjecture on complete homogeneous triple products for log-convex sequences",
+          "value": "The conjecture compares how three complete homogeneous symmetric polynomials change when one term is appended to their respective prefixes. A general answer would extend Gy’s special-case results for positive log-convex sequences."
+        },
+        "zh": {
+          "statement": "设 $(x_k)_{k\\ge1}$ 为任意正实数对数凸序列，整数 $n,p,j$ 满足 $1\\le j\\le p\\le n$。对前缀 $X_m=(x_1,\\ldots,x_m)$，完全齐次对称多项式定义为\n\n$$\nh_d(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le m} x_{i_1}\\cdots x_{i_d},\n\\qquad h_0(X_m)=1.\n$$\n\nGy 猜想以下不等式成立。\n\n$$\n\\frac{h_{n-p}(X_{p+1})\\,h_{p-j}(X_{j+1})}\n     {h_{n-p}(X_p)\\,h_{p-j}(X_j)}\n\\;\\ge\\;\n\\frac{h_{n-j}(X_{j+1})}{h_{n-j}(X_j)}.\n$$",
+          "title": "Gy 关于对数凸序列的完全齐次对称多项式三重积猜想",
+          "value": "该猜想比较三个完全齐次对称多项式在各自的序列前缀延长一项时如何变化。一般情形的解答将推广 Gy 对正实数对数凸序列得到的特例结果。"
+        }
+      },
+      "source": {
+        "authors": [
+          "René Gy"
+        ],
+        "locator": "Section 3, printed page 6, the second displayed inequality in Conjecture 3.1 and the sentence reversing the inequalities for log-convex sequences.",
+        "path": "README.md",
+        "prior_credit": "René Gy formulated this branch of Conjecture 3.1 and proved reindexed special cases in Theorem 3.1.",
+        "revision": "9315cd5c365ab6f15715da02c140e1afde61368a",
+        "sha256": "ff6b9d03c546365a4cab64c81183a88908ef3102010c0f0ca41316e3011d6148"
+      },
+      "state": "preparing",
+      "target_digest": "a2b448e30ed179ecaa4ddc705f7777f22d1473edb335c22f052818388978fbdd"
+    }
+  }
 }
