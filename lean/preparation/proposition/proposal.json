@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(x_k)_{k\\ge1}$ be any log-convex sequence of positive real numbers, and let $n,p,j$ be integers with $1\\le j\\le p\\le n$. For the prefix $X_m=(x_1,\\ldots,x_m)$, define the complete homogeneous symmetric polynomial by",
+      "id": "sequence-domain",
+      "lean_fragment": "  ∀ x : ℕ → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Log-convexity means $x_{k+1}^2\\le x_kx_{k+2}$ for every integer $k\\ge1$. Positivity means $x_k>0$ for every integer $k\\ge1$, and ensures that all denominators in the displayed inequality are positive.",
+      "id": "positivity",
+      "lean_fragment": "    (∀ k : ℕ, 1 ≤ k → 0 < x k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Log-convexity means $x_{k+1}^2\\le x_kx_{k+2}$ for every integer $k\\ge1$. Positivity means $x_k>0$ for every integer $k\\ge1$, and ensures that all denominators in the displayed inequality are positive.",
+      "id": "log-convexity",
+      "lean_fragment": "    (∀ k : ℕ, 1 ≤ k → x (k + 1) ^ 2 ≤ x k * x (k + 2)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(x_k)_{k\\ge1}$ be any log-convex sequence of positive real numbers, and let $n,p,j$ be integers with $1\\le j\\le p\\le n$. For the prefix $X_m=(x_1,\\ldots,x_m)$, define the complete homogeneous symmetric polynomial by",
+      "id": "parameter-range",
+      "lean_fragment": "    ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(x_k)_{k\\ge1}$ be any log-convex sequence of positive real numbers, and let $n,p,j$ be integers with $1\\le j\\le p\\le n$. For the prefix $X_m=(x_1,\\ldots,x_m)$, define the complete homogeneous symmetric polynomial by\n\n$$\nh_d(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le m} x_{i_1}\\cdots x_{i_d},\n\\qquad h_0(X_m)=1.\n$$",
+      "id": "complete-homogeneous-definition",
+      "lean_fragment": "      let h : ℕ → ℕ → ℝ := fun m d =>\n        MvPolynomial.eval (fun i : Fin m => x (i.val + 1))\n          (MvPolynomial.hsymm (Fin m) ℝ d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Gy conjectures that\n\n$$\n\\frac{h_{n-p}(X_{p+1})\\,h_{p-j}(X_{j+1})}\n     {h_{n-p}(X_p)\\,h_{p-j}(X_j)}\n\\;\\ge\\;\n\\frac{h_{n-j}(X_{j+1})}{h_{n-j}(X_j)}.\n$$",
+      "id": "reversed-complete-homogeneous-inequality",
+      "lean_fragment": "      h (j + 1) (n - j) / h j (n - j) ≤\n        (h (p + 1) (n - p) * h (j + 1) (p - j)) /\n          (h p (n - p) * h j (p - j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9315cd5c365ab6f15715da02c140e1afde61368a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies Gy’s complete homogeneous log-convex inequality for every positive real sequence and every allowed integer triple. It evaluates the symmetric polynomials on prefixes beginning with the first term and includes the equality cases at coincident indices.",
+      "credit": "René Gy posed this branch of Conjecture 3.1 on page 6 of On Certain Products of Three Stirling Numbers. His Theorem 3.1 proves special cases with two of the three reindexed parameters equal to one.",
+      "motivation": "Gy generalized triple-product inequalities suggested by the Stirling numbers to positive real sequences. The complete homogeneous branch asks how the change from appending a term to one prefix compares with the combined changes at two other prefixes when the sequence is log-convex.",
+      "statement": "Let $(x_k)_{k\\ge1}$ be any log-convex sequence of positive real numbers, and let $n,p,j$ be integers with $1\\le j\\le p\\le n$. For the prefix $X_m=(x_1,\\ldots,x_m)$, define the complete homogeneous symmetric polynomial by\n\n$$\nh_d(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le m} x_{i_1}\\cdots x_{i_d},\n\\qquad h_0(X_m)=1.\n$$\n\nGy conjectures that\n\n$$\n\\frac{h_{n-p}(X_{p+1})\\,h_{p-j}(X_{j+1})}\n     {h_{n-p}(X_p)\\,h_{p-j}(X_j)}\n\\;\\ge\\;\n\\frac{h_{n-j}(X_{j+1})}{h_{n-j}(X_j)}.\n$$",
+      "title": "Gy’s conjecture on complete homogeneous triple products for log-convex sequences"
+    },
+    "zh": {
+      "contribution": "冻结命题明确陈述所有正实数对数凸序列及所有允许整数三元组上的不等式。完全齐次对称多项式在从第一项开始的前缀上求值，允许指标相等的边界情形。",
+      "credit": "René Gy 在《On Certain Products of Three Stirling Numbers》第六页的猜想 3.1 提出这一分支。他在定理 3.1 中证明了重新编号后三个参数中有两个等于一的特例。",
+      "motivation": "Gy 将斯特林数三重积的数值现象推广到正实数序列。完全齐次对数凸分支比较一个前缀增加一项时完全齐次对称多项式的比值，以及另外两个前缀各增加一项时相应比值的乘积。",
+      "statement": "设 $(x_k)_{k\\ge1}$ 为任意正实数对数凸序列，整数 $n,p,j$ 满足 $1\\le j\\le p\\le n$。对前缀 $X_m=(x_1,\\ldots,x_m)$，完全齐次对称多项式定义为\n\n$$\nh_d(X_m)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le m} x_{i_1}\\cdots x_{i_d},\n\\qquad h_0(X_m)=1.\n$$\n\nGy 猜想以下不等式成立。\n\n$$\n\\frac{h_{n-p}(X_{p+1})\\,h_{p-j}(X_{j+1})}\n     {h_{n-p}(X_p)\\,h_{p-j}(X_j)}\n\\;\\ge\\;\n\\frac{h_{n-j}(X_{j+1})}{h_{n-j}(X_j)}.\n$$",
+      "title": "Gy 关于对数凸序列的完全齐次对称多项式三重积猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-033417-DEBB-GyCompleteHomogeneousTripleProductForLogConvexSequences",
+  "review_scope": {
+    "boundary_cases": "When n equals p or p equals j, one factor ratio has degree zero and reduces to one. The other ratio then agrees with the single ratio on the other side.",
+    "correspondence": {
+      "conclusion": "The product of the two ratios with degrees n minus p and p minus j is at least the single ratio with degree n minus j. The Lean proposition writes the single ratio first and uses less than or equal to.",
+      "correspondence": "The finite set of size m enumerates exactly the first m positive indices after adding one to each finite index. The bound on the triple makes each natural-number subtraction agree with the corresponding integer difference.",
+      "definitions": "The complete homogeneous polynomial sums the products over weakly increasing lists of indices in the prefix and is one in degree zero. The degree and generating function on pages 5 and 6 resolve the final index in the printed summand on page 5.",
+      "hypotheses": "The sequence has positive real entries and satisfies the adjacent log-convex inequality at every window beginning with its first entry. The integers n, p and j satisfy one less than or equal to j, j less than or equal to p, and p less than or equal to n.",
+      "reviewer": "site-review-oPZzWyweWl2DhbzbcIS0askgPh7x48_lW9N76m0KWFI",
+      "scope": "The question isolates the complete homogeneous log-convex branch expressly posed by Gy. Theorem 3.1 addresses special cases. The complete homogeneous dominance bijection in Conjecture 4.1 is a separately stated sufficient condition.",
+      "source_statement": "Page 6 of René Gy’s 2026 article states Conjecture 3.1 for positive real sequences. Its final sentence explicitly reverses the second displayed inequality on changing from log-concavity to log-convexity."
+    },
+    "dependencies": "The target imports Mathlib. It uses evaluation of Mathlib’s complete homogeneous symmetric polynomial and the ordinary real operations. The proposition contains no hypothesis about a dominance bijection.",
+    "domains": "The sequence takes real values at natural indices. Only positive indices occur in the assumptions and evaluations. All allowed integer triples are positive and have the same natural-number representatives.",
+    "nonvacuity": "A sequence whose terms are powers of two is positive and log-convex. Strictly ordered triples such as j equal to two, p equal to three, and n equal to four are allowed. Every denominator is positive because its prefix is nonempty and the complete homogeneous sum has positive terms.",
+    "preparer": "site-publication-9315cd5c365ab6f15715da02c140e1afde61368a",
+    "reviewer": "site-review-oPZzWyweWl2DhbzbcIS0askgPh7x48_lW9N76m0KWFI",
+    "source_sha256": "ff6b9d03c546365a4cab64c81183a88908ef3102010c0f0ca41316e3011d6148",
+    "target_digest": "a2b448e30ed179ecaa4ddc705f7777f22d1473edb335c22f052818388978fbdd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "Section 3, printed page 6, the second displayed inequality in Conjecture 3.1 and the sentence reversing the inequalities for log-convex sequences.",
+    "path": "README.md",
+    "prior_credit": "René Gy formulated this branch of Conjecture 3.1 and proved reindexed special cases in Theorem 3.1.",
+    "revision": "9315cd5c365ab6f15715da02c140e1afde61368a",
+    "sha256": "ff6b9d03c546365a4cab64c81183a88908ef3102010c0f0ca41316e3011d6148"
+  },
+  "source_digest": "ff6b9d03c546365a4cab64c81183a88908ef3102010c0f0ca41316e3011d6148",
+  "sources": {
+    "README.md": {
+      "sha256": "ff6b9d03c546365a4cab64c81183a88908ef3102010c0f0ca41316e3011d6148"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℕ → ℝ,\n    (∀ k : ℕ, 1 ≤ k → 0 < x k) →\n    (∀ k : ℕ, 1 ≤ k → x (k + 1) ^ 2 ≤ x k * x (k + 2)) →\n    ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →\n      let h : ℕ → ℕ → ℝ := fun m d =>\n        MvPolynomial.eval (fun i : Fin m => x (i.val + 1))\n          (MvPolynomial.hsymm (Fin m) ℝ d)\n      h (j + 1) (n - j) / h j (n - j) ≤\n        (h (p + 1) (n - p) * h (j + 1) (p - j)) /\n          (h p (n - p) * h j (p - j))\n",
+    "state": "preparing",
+    "target_digest": "a2b448e30ed179ecaa4ddc705f7777f22d1473edb335c22f052818388978fbdd"
+  },
+  "target_id": "proposition"
+}

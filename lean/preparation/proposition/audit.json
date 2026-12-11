@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The value assigned to index zero has no effect because each prefix evaluation starts with index one.",
+      "clause": "sequence-domain",
+      "conclusion": "The ratio comparison is asserted for each sequence satisfying the two hypotheses, with the same input in every prefix.",
+      "definitions": "Restricting the Lean function to positive indices gives the paper’s sequence, and each paper sequence admits an arbitrary value at index zero.",
+      "dependencies": "This clause uses the standard natural-number and real-number types in Mathlib.",
+      "hypotheses": "Both positivity and adjacent log-convexity apply at all positive indices, as required for the original real sequence.",
+      "nonvacuity": "The constant sequence with every entry equal to one meets the sequence assumptions.",
+      "quantifiers": "The universal sequence binder ranges over real-valued sequences. Every observed sequence index belongs to the positive part of that domain.",
+      "scope_and_credit": "Gy quantifies over positive real sequences in Conjecture 3.1 and expressly changes the shape condition for the reversed inequalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every denominator prefix has length at least one, and a polynomial of degree zero has value one.",
+      "clause": "positivity",
+      "conclusion": "Strict positivity ensures that complete homogeneous polynomials on the nonempty denominator prefixes take positive values.",
+      "definitions": "Positivity is strict positivity of the real term at that index.",
+      "dependencies": "For positive degree the sum contains the positive monomial using the first index repeatedly. All its other summands are positive as well.",
+      "hypotheses": "The guard at one places positivity on the whole source sequence, including its first term.",
+      "nonvacuity": "An everywhere positive geometric sequence satisfies this assumption together with log-convexity.",
+      "quantifiers": "The positivity condition is imposed for every natural index at least one.",
+      "scope_and_credit": "The positive real domain comes directly from the opening line of Gy’s Conjecture 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first constraint is centered at the second term and leaves the index-zero value unconstrained.",
+      "clause": "log-convexity",
+      "conclusion": "The log-convex premise selects the reversed complete homogeneous comparison in the last sentence of the conjecture.",
+      "definitions": "Adjacent log-convexity means that the square of the middle entry is at most the product of the two neighboring entries.",
+      "dependencies": "The adjacent condition is the reverse of the criterion described in the paper’s introduction, shifted to the positive indexing in Conjecture 3.1.",
+      "hypotheses": "Strict positivity is an additional premise. The log-convex inequality is weak and allows equality.",
+      "nonvacuity": "Positive geometric sequences give equality in each adjacent condition and remain in the quantified domain.",
+      "quantifiers": "Every window of three successive positive indices is tested, beginning with the first, second and third entries.",
+      "scope_and_credit": "The final sentence on page 6 is Gy’s original statement of the change in shape and in inequality direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If n equals p or p equals j, the corresponding degree difference vanishes and the asserted comparison is an equality.",
+      "clause": "parameter-range",
+      "conclusion": "The conclusion applies at every allowed triple, including the cases with coincident indices.",
+      "definitions": "These bounds identify the allowed source integers with naturals and make each degree difference a nonnegative integer.",
+      "dependencies": "Natural-number subtraction agrees with the ordinary differences here because the subtrahend is bounded above by the minuend.",
+      "hypotheses": "The order assumptions appear as separate implications and preserve each weak inequality from the paper.",
+      "nonvacuity": "The assumptions admit strict chains as well as the equality boundaries.",
+      "quantifiers": "The triple is universally quantified with one at most j, j at most p, and p at most n.",
+      "scope_and_credit": "Conjecture 3.1 uses the same triple range. The reindexing in Theorem 3.1 restricts that theorem’s cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero polynomial is one, agreeing with the empty product and the stated convention.",
+      "clause": "complete-homogeneous-definition",
+      "conclusion": "Each of the six calls in the comparison uses the specified polynomial degree and the specified prefix length.",
+      "definitions": "Evaluation of the complete homogeneous polynomial enumerates a product for each weakly increasing index list, including repeated indices. The finite index is shifted by one to index the source prefix.",
+      "dependencies": "The degree designation on page 5, the generating function on page 6 and the partition description on page 13 fix the last index of the printed summand as the last index in the degree-length list.",
+      "hypotheses": "Evaluation uses the real entries of the fixed sequence. The positivity assumption gives positivity on every nonempty prefix.",
+      "nonvacuity": "A nonempty prefix contributes the all-first-index monomial in every positive degree.",
+      "quantifiers": "The definition applies to a degree and a prefix length. Every prefix length used in the comparison is positive.",
+      "scope_and_credit": "This is Gy’s complete homogeneous convention from Section 3 and uses Mathlib’s standard symmetric polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At either zero-degree boundary one factor ratio is one and the remaining two ratios coincide.",
+      "clause": "reversed-complete-homogeneous-inequality",
+      "conclusion": "The Lean comparison is single ratio at most product ratio. This is exactly Gy’s reversed order with the product ratio at least the single ratio.",
+      "definitions": "The first Lean ratio has degree n minus j. The other side is the product ratio with degrees n minus p and p minus j, pairing each lengthened prefix with its original prefix.",
+      "dependencies": "Combining the two ratios as a product over a product preserves the original comparison because all denominators are positive.",
+      "hypotheses": "The positive sequence terms and the ordered indices ensure every denominator is positive.",
+      "nonvacuity": "Strictly ordered triples and positive log-convex sequences are admissible without additional assumptions on their growth.",
+      "quantifiers": "The conclusion follows in the statement after both sequence conditions and all three order conditions on the triple.",
+      "scope_and_credit": "The second display and the explicit reversal on page 6 are due to René Gy. His reindexed special cases on pages 7 through 12 cover only part of the quantified range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "29362dddb100fe752beb6c6e291c7d58dd920b63be3b859a26d6930963523d0f",
+  "repository": "lean4human/L4H-20261211-033417-DEBB-GyCompleteHomogeneousTripleProductForLogConvexSequences",
+  "reviewer_operation": "site-review-oPZzWyweWl2DhbzbcIS0askgPh7x48_lW9N76m0KWFI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second display of René Gy’s Conjecture 3.1, together with its final sentence on page 6, explicitly poses this complete homogeneous log-convex question. The frozen statement keeps the real sequence, positivity, every adjacent log-convexity condition, the full ordered range of triples, all six complete homogeneous factors, and the reversed comparison. Gy’s degree-zero convention and both equality boundaries are preserved.",
+  "source_digest": "ff6b9d03c546365a4cab64c81183a88908ef3102010c0f0ca41316e3011d6148",
+  "target_id": "proposition"
+}
