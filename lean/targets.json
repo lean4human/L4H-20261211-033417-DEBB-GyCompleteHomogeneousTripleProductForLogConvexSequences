@@ -24,6 +24,30 @@
           "value": "该猜想比较三个完全齐次对称多项式在各自的序列前缀延长一项时如何变化。一般情形的解答将推广 Gy 对正实数对数凸序列得到的特例结果。"
         }
       },
+      "review": {
+        "boundary_cases": "When n equals p or p equals j, one factor ratio has degree zero and reduces to one. The other ratio then agrees with the single ratio on the other side.",
+        "correspondence": {
+          "conclusion": "The product of the two ratios with degrees n minus p and p minus j is at least the single ratio with degree n minus j. The Lean proposition writes the single ratio first and uses less than or equal to.",
+          "correspondence": "The finite set of size m enumerates exactly the first m positive indices after adding one to each finite index. The bound on the triple makes each natural-number subtraction agree with the corresponding integer difference.",
+          "definitions": "The complete homogeneous polynomial sums the products over weakly increasing lists of indices in the prefix and is one in degree zero. The degree and generating function on pages 5 and 6 resolve the final index in the printed summand on page 5.",
+          "hypotheses": "The sequence has positive real entries and satisfies the adjacent log-convex inequality at every window beginning with its first entry. The integers n, p and j satisfy one less than or equal to j, j less than or equal to p, and p less than or equal to n.",
+          "reviewer": "site-review-oPZzWyweWl2DhbzbcIS0askgPh7x48_lW9N76m0KWFI",
+          "scope": "The question isolates the complete homogeneous log-convex branch expressly posed by Gy. Theorem 3.1 addresses special cases. The complete homogeneous dominance bijection in Conjecture 4.1 is a separately stated sufficient condition.",
+          "source_statement": "Page 6 of René Gy’s 2026 article states Conjecture 3.1 for positive real sequences. Its final sentence explicitly reverses the second displayed inequality on changing from log-concavity to log-convexity."
+        },
+        "dependencies": "The target imports Mathlib. It uses evaluation of Mathlib’s complete homogeneous symmetric polynomial and the ordinary real operations. The proposition contains no hypothesis about a dominance bijection.",
+        "domains": "The sequence takes real values at natural indices. Only positive indices occur in the assumptions and evaluations. All allowed integer triples are positive and have the same natural-number representatives.",
+        "evidence": {
+          "audit_sha256": "40b36b50367721c0c77e25b79be3d6c2c7e5aca89fb48534b4142dc607b9a902",
+          "owner_pull_request": 1,
+          "proposal_sha256": "29362dddb100fe752beb6c6e291c7d58dd920b63be3b859a26d6930963523d0f"
+        },
+        "nonvacuity": "A sequence whose terms are powers of two is positive and log-convex. Strictly ordered triples such as j equal to two, p equal to three, and n equal to four are allowed. Every denominator is positive because its prefix is nonempty and the complete homogeneous sum has positive terms.",
+        "preparer": "site-publication-9315cd5c365ab6f15715da02c140e1afde61368a",
+        "reviewer": "site-review-oPZzWyweWl2DhbzbcIS0askgPh7x48_lW9N76m0KWFI",
+        "source_sha256": "ff6b9d03c546365a4cab64c81183a88908ef3102010c0f0ca41316e3011d6148",
+        "target_digest": "a2b448e30ed179ecaa4ddc705f7777f22d1473edb335c22f052818388978fbdd"
+      },
       "source": {
         "authors": [
           "René Gy"
@@ -34,7 +58,7 @@
         "revision": "9315cd5c365ab6f15715da02c140e1afde61368a",
         "sha256": "ff6b9d03c546365a4cab64c81183a88908ef3102010c0f0ca41316e3011d6148"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a2b448e30ed179ecaa4ddc705f7777f22d1473edb335c22f052818388978fbdd"
     }
   }
